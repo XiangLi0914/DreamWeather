@@ -249,8 +249,11 @@ object WeatherAlertScheduler {
             .setContentIntent(pi)
             .setAutoCancel(true)
             .build()
-        runCatching {
+        if (!hasNotificationPermission(context)) return
+        try {
             NotificationManagerCompat.from(context).notify(id, notif)
+        } catch (_: SecurityException) {
+            // 用户在运行时撤回了通知权限
         }
     }
 

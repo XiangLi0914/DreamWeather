@@ -98,6 +98,9 @@ fun SettingsScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
+    val alertsPermDeniedText = stringResource(R.string.alerts_perm_denied)
+    val alertsTestNoneText = stringResource(R.string.alerts_test_none)
+    val alertsTestSentFormat = stringResource(R.string.alerts_test_sent, 0)
     val supportsDynamicColor = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val scope = rememberCoroutineScope()
     var cacheBytes by remember { mutableLongStateOf(0L) }
@@ -108,7 +111,7 @@ fun SettingsScreen(
         contract = ActivityResultContracts.RequestPermission(),
     ) { granted ->
         if (!granted) {
-            alertFeedback = context.getString(R.string.alerts_perm_denied)
+            alertFeedback = alertsPermDeniedText
         }
     }
 
@@ -562,9 +565,9 @@ fun SettingsScreen(
                                     scope.launch {
                                         val count = onTestAlertCheck()
                                         alertFeedback = if (count > 0) {
-                                            context.getString(R.string.alerts_test_sent, count)
+                                            alertsTestSentFormat.replace("0", count.toString())
                                         } else {
-                                            context.getString(R.string.alerts_test_none)
+                                            alertsTestNoneText
                                         }
                                     }
                                 },

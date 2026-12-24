@@ -124,7 +124,7 @@
     <string name="about_author_contact">Contact</string>
     <string name="about_author_repo">GitHub repository</string>
     <string name="about_author_sponsor_title">Buy the author a coffee</string>
-    <string name="about_author_sponsor_desc">Dream Weather is an indie open-source project: ad-free, tracker-free, and on-device forever. If this clean weather companion brightens your day, a small tip helps keep updates coming — and every feature remains 100% free regardless.</string>
+    <string name="about_author_sponsor_desc" formatted="false">Dream Weather is an indie open-source project: ad-free, tracker-free, and on-device forever. If this clean weather companion brightens your day, a small tip helps keep updates coming — and every feature remains 100% free regardless.</string>
     <string name="sponsor_wechat">WeChat</string>
     <string name="sponsor_alipay">Alipay</string>
 

@@ -7,14 +7,28 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-// MET Norway 等公开 API 要求在 User-Agent 中提供可联系的标识
-val contactInfo = "lx100429@gmail.com; https://github.com/XiangLi0914/DreamWeather"
+// MET Norway 等公开 API 要求在 User-Agent 中提供可联系的项目标识（仅提供公开仓库主页，不硬编码个人邮箱）
+val contactInfo = "https://github.com/XiangLi0914/DreamWeather"
 
-// 可选的发布签名：存在 keystore.properties（已被 .gitignore 排除）时使用，否则回退到 debug 签名便于本地安装
+// 正式发布签名：优先读取项目根目录 keystore.properties（已被 .gitignore 排除），其次读取 CI 环境变量
 val keystorePropsFile = rootProject.file("keystore.properties")
 val keystoreProps = Properties().apply {
     if (keystorePropsFile.exists()) keystorePropsFile.inputStream().use { load(it) }
 }
+fun signingProp(propKey: String, envKey: String): String? =
+    keystoreProps.getProperty(propKey)?.takeIf { it.isNotBlank() }
+        ?: System.getenv(envKey)?.takeIf { it.isNotBlank() }
+
+val releaseStoreFile = signingProp("storeFile", "RELEASE_STORE_FILE")
+val releaseStorePassword = signingProp("storePassword", "RELEASE_STORE_PASSWORD")
+val releaseKeyAlias = signingProp("keyAlias", "RELEASE_KEY_ALIAS")
+val releaseKeyPassword = signingProp("keyPassword", "RELEASE_KEY_PASSWORD")
+val hasReleaseSigning = !releaseStoreFile.isNullOrBlank() &&
+    !releaseStorePassword.isNullOrBlank() &&
+    !releaseKeyAlias.isNullOrBlank() &&
+    !releaseKeyPassword.isNullOrBlank()
+val requireReleaseSigning = (project.findProperty("requireReleaseSigning") as? String)?.toBoolean() == true ||
+    System.getenv("REQUIRE_RELEASE_SIGNING") == "true"
 
 android {
     namespace = "io.github.xiangli0914.dreamweather"
@@ -34,12 +48,12 @@ android {
     }
 
     signingConfigs {
-        if (keystorePropsFile.exists()) {
+        if (hasReleaseSigning) {
             create("release") {
-                storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
-                storePassword = keystoreProps.getProperty("storePassword")
-                keyAlias = keystoreProps.getProperty("keyAlias")
-                keyPassword = keystoreProps.getProperty("keyPassword")
+                storeFile = file(releaseStoreFile!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
             }
         }
     }
@@ -52,10 +66,13 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            signingConfig = if (keystorePropsFile.exists()) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
+            signingConfig = when {
+                hasReleaseSigning -> signingConfigs.getByName("release")
+                requireReleaseSigning -> error(
+                    "Release signing credentials are required (-PrequireReleaseSigning=true) but missing. " +
+                        "Configure keystore.properties or RELEASE_* environment variables."
+                )
+                else -> signingConfigs.getByName("debug")
             }
         }
         debug {

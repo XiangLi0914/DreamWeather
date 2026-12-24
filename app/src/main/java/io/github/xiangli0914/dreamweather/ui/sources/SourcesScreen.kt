@@ -325,10 +325,8 @@ private fun SourceCard(
                                     res.fold(
                                         onSuccess = { snap ->
                                             testFailed = false
-                                            testResultText = context.getString(
-                                                R.string.sources_test_ok,
-                                                UnitFormatter.temperature(snap.current.temperatureC, TempUnit.CELSIUS),
-                                            )
+                                            val tempStr = UnitFormatter.temperature(snap.current.temperatureC, TempUnit.CELSIUS)
+                                            testResultText = context.resources.getString(R.string.sources_test_ok, tempStr)
                                         },
                                         onFailure = { err ->
                                             testFailed = true
