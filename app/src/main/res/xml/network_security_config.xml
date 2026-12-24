@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  只“增加”信任锚，不降低任何校验：
+  - api.met.no 使用 HARICA TLS RSA Root CA 2021，部分 Android 10~13 系统信任库缺失该根证书
+    SHA-256: D9:5D:0E:8E:DA:79:52:5B:F9:BE:B1:1B:14:D2:10:0D:32:94:98:5F:0C:62:D9:FA:BD:9C:D9:99:EC:CB:7B:1D
+  - Open-Meteo 使用 Let's Encrypt（ISRG Root X1），Android 7.1.1+ 系统已内置，无需额外处理
+  - 禁止明文 HTTP；不信任用户安装的证书
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/harica_tls_rsa_root_2021" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

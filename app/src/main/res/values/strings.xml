@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Dream Weather</string>
+
+    <!-- 通用 -->
+    <string name="action_back">Back</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_manage_cities">Cities &amp; Places</string>
+    <string name="action_add_city">Add city or place</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_move_up">Move up</string>
+    <string name="action_move_down">Move down</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_cancel">Cancel</string>
+
+    <!-- 主页 -->
+    <string name="home_empty_title">No city yet</string>
+    <string name="home_empty_body">Add a city or use your current location to see the weather.</string>
+    <string name="home_updated">Updated %1$s</string>
+    <string name="home_from_cache">Cached</string>
+    <string name="home_high_low">H %1$s · L %2$s</string>
+    <string name="home_feels_like">Feels like %1$s</string>
+    <string name="home_hourly">Next 24 hours</string>
+    <string name="home_hourly_now">Now</string>
+    <string name="home_hourly_tab_temp">Temp</string>
+    <string name="home_hourly_tab_rain">Rain</string>
+    <string name="home_hourly_tab_wind">Wind</string>
+    <string name="home_daily">%1$d-day forecast</string>
+    <string name="home_today">Today</string>
+    <string name="home_air_quality">Air quality</string>
+    <string name="home_aqi_value">AQI %1$d</string>
+    <string name="home_minutely_title">Next 2 hours precipitation</string>
+    <string name="home_minutely_dry">No precipitation expected in the next 2 hours</string>
+    <string name="home_minutely_wet">Rain expected within 2 hours (peak %1$s/h)</string>
+    <string name="home_alerts_title">Weather alerts</string>
+    <string name="hazard_thunder_title">Thunderstorm alert</string>
+    <string name="hazard_thunder_desc">Thunderstorm expected within 12 hours. Stay indoors when possible.</string>
+    <string name="hazard_rain_title">Rain reminder</string>
+    <string name="hazard_rain_desc">Rain expected soon (%1$s). Remember to bring an umbrella.</string>
+    <string name="hazard_snow_title">Snow &amp; ice reminder</string>
+    <string name="hazard_snow_desc">Snow or sleet expected soon (%1$s). Watch for slippery roads.</string>
+    <string name="hazard_wind_title">Strong wind alert</string>
+    <string name="hazard_wind_desc">Strong winds detected (Level %1$d). Secure loose items outdoors.</string>
+    <string name="hazard_extreme_cold_title">Severe cold alert</string>
+    <string name="hazard_extreme_cold_desc">Temperatures dropping below -10°C. Dress warmly and prevent frostbite.</string>
+    <string name="hazard_extreme_heat_title">Heat alert</string>
+    <string name="hazard_extreme_heat_desc">High temperatures over 35°C. Stay hydrated and avoid midday sun.</string>
+    <string name="onboarding_cards_tip">Quick guide to top buttons:</string>
+    <string name="onboarding_tip_top_left">Top-left: Customize &amp; reorder cards</string>
+    <string name="onboarding_tip_top_right">Top-right: Add &amp; manage cities</string>
+    <string name="onboarding_alerts_title">Optional weather alerts (Off by default)</string>
+    <string name="onboarding_alerts_item_1">• Heavy rain, heat wave &amp; severe cold alerts</string>
+    <string name="onboarding_alerts_item_2">• Next-hour rain reminder</string>
+    <string name="onboarding_alerts_item_3">• Daily morning briefing with custom delivery time</string>
+    <string name="onboarding_alerts_item_4">• Temp swing &amp; air quality alerts for your chosen city</string>
+    <string name="onboarding_alerts_note">Enable anytime in Settings → Weather notifications.</string>
+    <string name="home_clothing_title">Clothing advice</string>
+    <string name="clothing_freezing">Heavy down coat, thermal layers, scarf &amp; gloves</string>
+    <string name="clothing_cold">Winter coat or padded jacket with sweater</string>
+    <string name="clothing_chilly">Trench coat, light jacket or hoodie</string>
+    <string name="clothing_mild">Long sleeves, cardigan or light overshirt</string>
+    <string name="clothing_warm">T-shirt and light, breathable trousers</string>
+    <string name="clothing_hot">Cool short sleeves, stay hydrated</string>
+    <string name="clothing_tip_temp_swing">Large temp swing — dress in layers</string>
+    <string name="clothing_tip_rain">Bring an umbrella</string>
+    <string name="clothing_tip_snow">Wear non-slip warm shoes</string>
+    <string name="clothing_tip_wind">Windy — wear a windbreaker</string>
+    <string name="clothing_tip_uv">Strong UV — use sun protection</string>
+    <string name="home_loading">Loading…</string>
+    <string name="home_data_source">Data: %1$s</string>
+    <string name="home_source_label">Source</string>
+    <string name="home_switch_source">Switch weather source</string>
+    <string name="home_manage_sources">Manage sources</string>
+
+    <!-- 数据源管理 -->
+    <string name="sources_title">Weather sources</string>
+    <string name="sources_section_free">Built-in (no API key)</string>
+    <string name="sources_section_byok">Bring your own key (encrypted locally)</string>
+    <string name="sources_key_configured">Key saved</string>
+    <string name="sources_key_missing">Key needed</string>
+    <string name="sources_configure">Configure</string>
+    <string name="sources_host_hint">API Host (e.g. xxx.re.qweatherapi.com)</string>
+    <string name="sources_key_hint">API Key / Token</string>
+    <string name="sources_save">Save</string>
+    <string name="sources_clear_key">Clear</string>
+    <string name="sources_test">Test</string>
+    <string name="sources_testing">Testing…</string>
+    <string name="sources_test_ok">Connected (%1$s)</string>
+    <string name="sources_qweather_notice">Note: QWeather plans to limit daily API KEY quota starting early 2027 (check console for exact date). Local Ed25519 JWT support is reserved in architecture.</string>
+    <string name="sources_owm_notice">Tip: Set a daily call limit in your OpenWeatherMap dashboard to avoid unexpected charges.</string>
+    <string name="sources_cap_free">No key</string>
+    <string name="sources_cap_byok">API key</string>
+    <string name="sources_cap_days">%1$d-day</string>
+    <string name="sources_cap_aqi">AQI</string>
+    <string name="sources_cap_minutely">Minutely rain</string>
+    <string name="sources_cap_alerts">Alerts</string>
+    <string name="sources_cap_cache_hours">Cache ≥%1$dh</string>
+    <string name="sources_footer">Switching sources reuses each source\'s local cache so you can compare forecasts without extra requests.</string>
+    <string name="sources_section_place">Precise place search &amp; location (Optional)</string>
+    <string name="sources_amap_title">AMap Place Search &amp; Reverse Geocoding</string>
+    <string name="sources_amap_desc">Add your free AMap Web Service key to search Chinese towns, streets, and landmarks and resolve GPS to exact street-level places.</string>
+    <string name="sources_amap_hint_detail">Create a free \"Web Service\" key on AMap Open Platform. The key is encrypted locally on this device; when unset, built-in geocoding is used.</string>
+    <string name="sources_amap_key_label">AMap Web Service Key</string>
+    <string name="settings_source">Weather source</string>
+    <string name="settings_source_current">Current: %1$s</string>
+
+    <!-- 版本更新 -->
+    <string name="update_title">New version v%1$s available</string>
+    <string name="update_action">Update now</string>
+    <string name="update_dismiss">Later</string>
+
+    <!-- 城市 Dock 钉选 -->
+    <string name="cities_dock_hint">Current location stays first on the bottom dock. Swipe right on the dock to reach all saved cities; use arrows to reorder.</string>
+    <string name="cities_pin_on_dock">Pin to home dock</string>
+    <string name="cities_unpin_from_dock">Unpin from home dock</string>
+    <string name="cities_on_dock_tag">On dock</string>
+
+    <!-- 关于作者 -->
+    <string name="about_author_title">About author</string>
+    <string name="about_author_subtitle">Developer &amp; sponsor</string>
+    <string name="about_author_name">XiangLi0914</string>
+    <string name="about_author_bio">Dream Weather is an open-source, ad-free, on-device Android weather app with no backend servers.</string>
+    <string name="about_author_contact">Contact</string>
+    <string name="about_author_repo">GitHub repository</string>
+    <string name="about_author_sponsor_title">Buy the author a coffee</string>
+    <string name="about_author_sponsor_desc">Dream Weather is an indie open-source project: ad-free, tracker-free, and on-device forever. If this clean weather companion brightens your day, a small tip helps keep updates coming — and every feature remains 100% free regardless.</string>
+    <string name="sponsor_wechat">WeChat</string>
+    <string name="sponsor_alipay">Alipay</string>
+
+    <!-- 首次启动引导 -->
+    <string name="onboarding_step">Step %1$d of 4</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_finish">Start using</string>
+    <string name="onboarding_loc_title">Welcome to Dream Weather</string>
+    <string name="onboarding_loc_body">Ad-free, on-device weather with direct connections. Grant location permission to show weather for your current position in the center of the bottom dock.</string>
+    <string name="onboarding_loc_grant">Allow location</string>
+    <string name="onboarding_loc_later">Skip location for now</string>
+    <string name="onboarding_city_title">Choose your cities</string>
+    <string name="onboarding_city_body">Search any city or pick from quick choices below. You can add unlimited cities and customize the 3 dock slots anytime.</string>
+    <string name="onboarding_city_popular">Quick picks</string>
+    <string name="onboarding_theme_title">Pick your look</string>
+    <string name="onboarding_theme_body">Match your system wallpaper colors (Material You) or choose a custom accent color.</string>
+    <string name="onboarding_sponsor_title">Support open source (Optional)</string>
+
+    <string name="metric_feels_like">Feels like</string>
+    <string name="metric_humidity">Humidity</string>
+    <string name="metric_wind">Wind</string>
+    <string name="metric_pressure">Pressure</string>
+    <string name="metric_uv">UV index</string>
+    <string name="metric_visibility">Visibility</string>
+    <string name="metric_dew_point">Dew point</string>
+    <string name="metric_precipitation">Precipitation</string>
+    <string name="metric_cloud_cover">Cloud cover</string>
+    <string name="detail_wind_title">Wind</string>
+    <string name="detail_wind_force">Force</string>
+    <string name="detail_wind_gust">Gusts</string>
+    <string name="detail_wind_dir">Direction</string>
+    <string name="detail_beaufort">Level %1$d</string>
+    <string name="detail_moon_illumination">Illumination</string>
+    <string name="detail_moon_next_full">Next full moon</string>
+    <string name="detail_moon_days">%1$d days</string>
+    <string name="detail_moon_today">Today</string>
+    <string name="moon_new">New Moon</string>
+    <string name="moon_waxing_crescent">Waxing Crescent</string>
+    <string name="moon_first_quarter">First Quarter</string>
+    <string name="moon_waxing_gibbous">Waxing Gibbous</string>
+    <string name="moon_full">Full Moon</string>
+    <string name="moon_waning_gibbous">Waning Gibbous</string>
+    <string name="moon_last_quarter">Last Quarter</string>
+    <string name="moon_waning_crescent">Waning Crescent</string>
+    <string name="detail_sunrise">Sunrise</string>
+    <string name="detail_sunset_label">Sunset: %1$s</string>
+    <string name="detail_uv_low">Low</string>
+    <string name="detail_uv_moderate">Moderate</string>
+    <string name="detail_uv_high">High</string>
+    <string name="detail_uv_very_high">Very High</string>
+    <string name="detail_uv_extreme">Extreme</string>
+    <string name="detail_uv_tip_low">Low UV right now. No special protection needed.</string>
+    <string name="detail_uv_tip_moderate">Moderate UV. Consider sunglasses or SPF 30+ outdoors.</string>
+    <string name="detail_uv_tip_protect">Strong UV — use SPF 30+, hat and shade between 11:00 and 15:00.</string>
+    <string name="detail_uv_max_today">Peak today: %1$s</string>
+    <string name="detail_uv_estimated">Estimated</string>
+    <string name="detail_uv_estimated_basis">Current source has no UV reading; calculated from latitude, solar elevation angle &amp; cloud cover.</string>
+
+    <!-- 卡片自定义 -->
+    <string name="cards_title">Customize cards</string>
+    <string name="cards_subtitle">Toggle cards, use arrows or drag ≡ to reorder</string>
+    <string name="cards_reset">Reset</string>
+    <string name="card_name_hourly">24-hour</string>
+    <string name="card_name_daily">Multi-day</string>
+    <string name="card_name_weather_map">Wind map</string>
+    <string name="card_name_clothing">Clothing</string>
+    <string name="card_name_uv">UV index</string>
+    <string name="card_name_aqi">Air quality</string>
+    <string name="card_name_wind">Wind</string>
+    <string name="card_name_moon">Moon phase</string>
+    <string name="card_name_details">More details</string>
+
+    <!-- Rain & Wind Map -->
+    <string name="map_layer_both">Both</string>
+    <string name="map_layer_rain">Rain</string>
+    <string name="map_layer_wind">Wind</string>
+    <string name="map_expand">Expand</string>
+    <string name="map_recenter">Recenter</string>
+    <string name="map_play">Play</string>
+    <string name="map_pause">Pause</string>
+    <string name="map_radar_live">Live</string>
+    <string name="map_radar_forecast">Nowcast</string>
+    <string name="map_radar_time">Radar %1$s · Tap map for full screen</string>
+    <string name="map_rain_detected_hint">Rain clouds nearby · Tap for pinch-zoom &amp; 6h animation</string>
+    <string name="map_rain_clear_hint">No rain nearby right now · Tap for pinch-zoom &amp; 6h forecast</string>
+    <string name="map_rain_clear_full">No rain in view right now — scrub or play timeline for next 6h</string>
+    <string name="map_tap_hint">Tap map for full-screen drag &amp; pinch-zoom</string>
+    <string name="map_legend_light">Light</string>
+    <string name="map_legend_heavy">Heavy</string>
+
+    <!-- AQI unavailable & source switch impact -->
+    <string name="aqi_unavailable_title">Air quality not provided by current source</string>
+    <string name="aqi_unavailable_desc">Switch to Open-Meteo or another supported source</string>
+    <string name="aqi_quick_switch_action">Switch source</string>
+    <string name="switch_impact_title">Switch to %1$s?</string>
+    <string name="switch_impact_gained">Adds: %1$s</string>
+    <string name="switch_impact_lost">No longer available: %1$s</string>
+    <string name="switch_impact_no_loss">You will not lose any currently supported features.</string>
+    <string name="switch_impact_days">Forecast range: %1$d days → %2$d days</string>
+    <string name="switch_impact_cache_note">Each source keeps its own cache so you can switch back anytime.</string>
+    <string name="switch_impact_confirm">Switch now</string>
+
+    <!-- Accessibility -->
+    <string name="a11y_state_on">On</string>
+    <string name="a11y_state_off">Off</string>
+    <string name="a11y_move_card_up">Move %1$s up</string>
+    <string name="a11y_move_card_down">Move %1$s down</string>
+    <string name="a11y_drag_card">Drag to reorder %1$s</string>
+
+    <!-- Opt-in local weather alerts -->
+    <string name="settings_alerts_title">Weather notifications (Opt-in)</string>
+    <string name="settings_alerts_desc">All off by default. Uses low-power local notifications only when enabled.</string>
+    <string name="alerts_severe_title">Severe weather alerts</string>
+    <string name="alerts_severe_desc">Heavy rain, heat waves, severe cold &amp; official alerts</string>
+    <string name="alerts_rain_1h_title">Next-hour rain reminder</string>
+    <string name="alerts_rain_1h_desc">Notify when rain is likely within the next hour</string>
+    <string name="alerts_morning_title">Daily morning briefing</string>
+    <string name="alerts_morning_desc">Daily %1$s summary with high and low temperatures</string>
+    <string name="alerts_morning_time_label">Delivery time</string>
+    <string name="alerts_city_care_title">City temp swing &amp; AQI alert</string>
+    <string name="alerts_city_care_desc">Alert when daily temp swing ≥10°C or AQI is polluted</string>
+    <string name="alerts_focus_city_label">Watched city</string>
+    <string name="alerts_focus_city_auto">Follow active city</string>
+    <string name="alerts_focus_city_pick">Select watched city</string>
+    <string name="alerts_test_now">Check now</string>
+    <string name="alerts_test_sent">Sent %1$d local notification(s)</string>
+    <string name="alerts_test_none">Weather looks calm — no alert triggered</string>
+    <string name="alerts_perm_denied">Notification permission denied</string>
+    <string name="notif_channel_alerts">Weather alerts</string>
+    <string name="notif_channel_briefing">Morning briefing</string>
+    <string name="notif_severe_title">%1$s severe weather alert</string>
+    <string name="notif_severe_heavy_rain">Heavy rain or thunderstorm expected soon. Stay safe.</string>
+    <string name="notif_rain_1h_title">%1$s rain in the next hour</string>
+    <string name="notif_rain_1h_body_prob">About %1$d%% chance of rain in the next hour. Take an umbrella.</string>
+    <string name="notif_rain_1h_body_plain">Rain expected within the next hour.</string>
+    <string name="notif_morning_title">%1$s morning briefing</string>
+    <string name="notif_morning_body">Now %1$s · H %2$s · L %3$s. Have a great day.</string>
+    <string name="notif_city_care_title">%1$s temp swing &amp; AQI</string>
+    <string name="notif_swing_part">Daily temp swing reaches %1$d°C</string>
+    <string name="notif_aqi_part">Air quality index is %1$d</string>
+    <string name="detail_feels_similar">Similar to the actual temperature.</string>
+    <string name="detail_feels_colder">Feels colder than actual temperature.</string>
+    <string name="detail_feels_warmer">Feels warmer than actual temperature.</string>
+    <string name="detail_precip_today">Today</string>
+    <string name="detail_precip_next">%1$s expected on %2$s.</string>
+    <string name="detail_precip_none">No significant rain expected soon.</string>
+    <string name="detail_vis_excellent">Perfectly clear view.</string>
+    <string name="detail_vis_good">Good visibility.</string>
+    <string name="detail_vis_fair">Moderate visibility.</string>
+    <string name="detail_vis_poor">Low visibility — take care.</string>
+    <string name="detail_dew_point_desc">The dew point is %1$s right now.</string>
+    <string name="detail_pressure_low">Low</string>
+    <string name="detail_pressure_high">High</string>
+    <string name="compass_n">N</string>
+    <string name="compass_e">E</string>
+    <string name="compass_s">S</string>
+    <string name="compass_w">W</string>
+
+    <string-array name="wind_directions">
+        <item>N</item>
+        <item>NE</item>
+        <item>E</item>
+        <item>SE</item>
+        <item>S</item>
+        <item>SW</item>
+        <item>W</item>
+        <item>NW</item>
+    </string-array>
+
+    <string name="aqi_good">Good</string>
+    <string name="aqi_moderate">Moderate</string>
+    <string name="aqi_usg">Unhealthy for sensitive groups</string>
+    <string name="aqi_unhealthy">Unhealthy</string>
+    <string name="aqi_very_unhealthy">Very unhealthy</string>
+    <string name="aqi_hazardous">Hazardous</string>
+
+    <!-- 错误 -->
+    <string name="error_network">Network unavailable or timed out</string>
+    <string name="error_rate_limited">Too many requests, please try again later</string>
+    <string name="error_http">Server error (HTTP %1$d)</string>
+    <string name="error_parse">Unexpected data from the weather service</string>
+    <string name="error_location">Unable to get current location</string>
+    <string name="error_location_disabled">Location is turned off in system settings</string>
+    <string name="error_permission">Location permission denied. You can still search for a city.</string>
+    <string name="error_missing_credentials">API key required. Configure it in Weather sources.</string>
+    <string name="error_unknown">Something went wrong</string>
+    <string name="stale_notice">%1$s — showing cached data</string>
+
+    <!-- 城市 -->
+    <string name="cities_title">Cities &amp; Places</string>
+    <string name="cities_search_hint">Search city, town, street or place</string>
+    <string name="cities_use_location">Use current location</string>
+    <string name="cities_locating">Locating…</string>
+    <string name="cities_current_location">Current location</string>
+    <string name="cities_saved">Saved</string>
+    <string name="cities_results">Search results</string>
+    <string name="cities_no_results">No matching city</string>
+    <string name="cities_search_powered">Search by Open-Meteo Geocoding (GeoNames)</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_time">By time</string>
+    <string name="settings_theme_time_desc">Dark 19:00–07:00, Light 07:00–19:00</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_anim_speed">Animation speed</string>
+    <string name="settings_anim_soft">Soft</string>
+    <string name="settings_anim_standard">Normal</string>
+    <string name="settings_anim_fast">Fast</string>
+    <string name="settings_bg_refresh">Background refresh</string>
+    <string name="settings_bg_refresh_desc">Low-frequency WorkManager updates when connected and battery is not low</string>
+    <string name="settings_bg_off">Off</string>
+    <string name="settings_bg_3h">3h</string>
+    <string name="settings_bg_6h">6h</string>
+    <string name="settings_color">Theme color</string>
+    <string name="settings_color_dynamic">Match wallpaper</string>
+    <string name="settings_color_dynamic_desc">Use system colors (Android 12+)</string>
+    <string name="settings_color_dynamic_unsupported">Requires Android 12 or later</string>
+    <string name="settings_color_custom">Custom hue</string>
+    <string name="settings_units">Units</string>
+    <string name="settings_unit_temperature">Temperature</string>
+    <string name="settings_unit_wind">Wind speed</string>
+    <string name="settings_unit_pressure">Pressure</string>
+    <string name="settings_unit_precip">Precipitation</string>
+    <string name="settings_about">About</string>
+    <string name="settings_storage">Storage &amp; cache</string>
+    <string name="settings_cache_desc">Used %1$s · Auto-capped at 8 MB</string>
+    <string name="settings_cache_clear">Clear</string>
+    <string name="settings_cache_cleared">Cache cleared</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_license">License</string>
+    <string name="settings_source_code">Source code</string>
+    <string name="settings_privacy">No ads, no tracking. Weather requests go directly from your device to the weather services.</string>
+    <string name="alerts_keep_alive_desc">Uses system alarm-clock wakeup. If your phone stops alarms after swiping away the app, allow autostart &amp; unrestricted battery in App Info.</string>
+    <string name="alerts_keep_alive_btn">Background settings</string>
+    <string name="home_hourly_tab_conditions">Conditions</string>
+    <string name="home_hourly_tab_aqi">Air quality</string>
+    <string name="home_hourly_aqi_unavailable">Air quality is unavailable on this source. Switch to CMA or Open-Meteo.</string>
+
+    <!-- 天气状况 -->
+    <string name="wx_clear">Clear</string>
+    <string name="wx_mainly_clear">Mainly clear</string>
+    <string name="wx_partly_cloudy">Partly cloudy</string>
+    <string name="wx_overcast">Overcast</string>
+    <string name="wx_fog">Fog</string>
+    <string name="wx_drizzle">Drizzle</string>
+    <string name="wx_freezing_drizzle">Freezing drizzle</string>
+    <string name="wx_rain_light">Light rain</string>
+    <string name="wx_rain">Rain</string>
+    <string name="wx_rain_heavy">Heavy rain</string>
+    <string name="wx_freezing_rain">Freezing rain</string>
+    <string name="wx_snow_light">Light snow</string>
+    <string name="wx_snow">Snow</string>
+    <string name="wx_snow_heavy">Heavy snow</string>
+    <string name="wx_snow_grains">Snow grains</string>
+    <string name="wx_sleet">Sleet</string>
+    <string name="wx_rain_showers">Showers</string>
+    <string name="wx_snow_showers">Snow showers</string>
+    <string name="wx_thunderstorm">Thunderstorm</string>
+    <string name="wx_thunderstorm_hail">Thunderstorm with hail</string>
+    <string name="wx_haze">Haze</string>
+    <string name="wx_dust">Dust</string>
+    <string name="wx_windy">Windy</string>
+    <string name="wx_unknown">Unknown</string>
+</resources>

@@ -1,0 +1,33 @@
+# Gradle / Android Studio
+.gradle/
+build/
+/app/build/
+/captures
+.externalNativeBuild/
+.cxx/
+*.iml
+.idea/
+.kotlin/
+local.properties
+
+# 签名与密钥（严禁提交）
+*.jks
+*.keystore
+*.p12
+*.pem.key
+keystore.properties
+signing.properties
+secrets.properties
+*.apikey
+
+# 本地协作说明与系统文件
+AGENTS.md
+.DS_Store
+Thumbs.db
+
+# 产物
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json

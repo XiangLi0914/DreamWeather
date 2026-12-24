@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 及以下的自动备份规则 -->
+<full-backup-content>
+    <include domain="sharedpref" path="." />
+    <include domain="database" path="." />
+    <!-- 阶段 3：Keystore 加密的 BYOK 密文与 Keystore 绑定，恢复到新设备无法解密，必须排除 -->
+    <exclude domain="sharedpref" path="dw_secrets.xml" />
+</full-backup-content>
