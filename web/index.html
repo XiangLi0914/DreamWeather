@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Dream Weather</title>
+  <meta name="description" content="纯端侧、无广告、无统计埋点的轻量开源天气应用" />
+  <meta name="theme-color" content="#0F172A" id="theme-color-meta" />
+
+  <!-- iPhone Safari PWA 原生全屏体验 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Dream Weather" />
+  <link rel="apple-touch-icon" href="./icons/icon-512.png" />
+  <link rel="icon" type="image/png" href="./icons/icon-512.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="theme-dark">
+  <!-- 全屏实时动态天气背景画布 -->
+  <canvas id="weather-bg" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="top-bar">
+      <button id="btn-customize" class="icon-btn" aria-label="自定义卡片" title="自定义卡片">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="4" />
+          <rect x="6" y="6" width="7" height="6" rx="1.5" />
+          <rect x="6" y="14" width="7" height="4" rx="1.5" />
+          <rect x="15" y="6" width="3" height="12" rx="1.5" />
+        </svg>
+      </button>
+
+      <div class="top-title-wrap" id="btn-refresh" role="button" tabindex="0" title="点击刷新天气">
+        <div class="top-city" id="header-city">Dream Weather</div>
+        <div class="top-sub" id="header-sub">点击刷新</div>
+      </div>
+
+      <button id="btn-cities" class="icon-btn" aria-label="城市与地点" title="城市与地点">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 21h18" />
+          <path d="M5 21V7l8-4v18" />
+          <path d="M19 21V11l-6-4" />
+          <path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- iPhone Safari 添加到主屏幕提示横幅（非独立模式时显示，可关闭） -->
+    <div id="a2hs-banner" class="a2hs-banner hidden">
+      <span>在 Safari 点底部 <strong>分享</strong> → <strong>添加到主屏幕</strong>，即可像原生 App 一样全屏使用</span>
+      <button id="btn-close-a2hs" class="chip-close" aria-label="关闭提示">✕</button>
+    </div>
+
+    <!-- 主内容滚动区 -->
+    <main id="main-content" class="main-scroll"></main>
+
+    <!-- 底部悬浮磨砂快捷栏 -->
+    <nav class="bottom-dock-wrap" aria-label="底部快捷栏">
+      <div class="bottom-dock">
+        <div id="dock-cities" class="dock-cities"></div>
+        <button id="btn-settings" class="dock-settings-btn" aria-label="设置" title="设置">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- 通用底部抽屉面板（城市搜索 / 自定义卡片 / 设置） -->
+  <div id="sheet-backdrop" class="sheet-backdrop hidden">
+    <section id="sheet-panel" class="sheet-panel" role="dialog" aria-modal="true">
+      <div class="sheet-header">
+        <h2 id="sheet-title"></h2>
+        <button id="btn-close-sheet" class="icon-btn" aria-label="关闭">✕</button>
+      </div>
+      <div id="sheet-body" class="sheet-body"></div>
+    </section>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

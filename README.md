@@ -6,7 +6,8 @@
 
 纯端侧、无自建后端、无广告、无统计埋点的轻量开源 Android 天气应用（通用 Release APK 约 **3.4 MB**）。
 
-👉 **[前往 Releases 下载最新 APK 安装包](https://github.com/XiangLi0914/DreamWeather/releases/latest)**
+👉 **[前往 Releases 下载最新 Android APK 安装包](https://github.com/XiangLi0914/DreamWeather/releases/latest)**  
+🍎 **[iPhone / Safari 免签名网页版（PWA 添加到主屏幕）](https://xiangli0914.github.io/DreamWeather/)**
 
 ## 界面预览
 

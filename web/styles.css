@@ -1,0 +1,726 @@
+:root {
+  --bg-top: #0B1528;
+  --bg-bottom: #18294A;
+  --text-main: #F8FAFC;
+  --text-sub: rgba(241, 245, 249, 0.78);
+  --text-muted: rgba(226, 232, 240, 0.6);
+  --card-bg: rgba(15, 23, 42, 0.44);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --pill-bg: rgba(255, 255, 255, 0.12);
+  --pill-active-bg: #3B5284;
+  --pill-active-fg: #FFFFFF;
+  --accent: #7DD3FC;
+  --dock-bg: rgba(15, 23, 42, 0.66);
+  --sheet-bg: #111C33;
+  --input-bg: rgba(255, 255, 255, 0.08);
+  --divider: rgba(255, 255, 255, 0.09);
+}
+
+body.theme-light {
+  --bg-top: #C7E2FA;
+  --bg-bottom: #E8F2FC;
+  --text-main: #0F172A;
+  --text-sub: #334155;
+  --text-muted: #64748B;
+  --card-bg: rgba(255, 255, 255, 0.78);
+  --card-border: rgba(15, 23, 42, 0.08);
+  --pill-bg: rgba(15, 23, 42, 0.06);
+  --pill-active-bg: #2E4A7D;
+  --pill-active-fg: #FFFFFF;
+  --accent: #0284C7;
+  --dock-bg: rgba(255, 255, 255, 0.84);
+  --sheet-bg: #F8FAFC;
+  --input-bg: rgba(15, 23, 42, 0.06);
+  --divider: rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  color: var(--text-main);
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+}
+
+#weather-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(env(safe-area-inset-top, 12px) + 8px) 16px 8px;
+}
+
+.top-title-wrap {
+  text-align: center;
+  cursor: pointer;
+  flex: 1;
+  min-width: 0;
+  padding: 0 8px;
+}
+
+.top-city {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-sub {
+  font-size: 12px;
+  color: var(--text-sub);
+  margin-top: 1px;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  font-size: 16px;
+}
+
+.a2hs-banner {
+  margin: 4px 16px 6px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-sub);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chip-close {
+  border: none;
+  background: transparent;
+  color: var(--text-sub);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.main-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 16px calc(env(safe-area-inset-bottom, 16px) + 92px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.main-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hero 顶部天气总览 */
+.hero {
+  text-align: center;
+  padding: 14px 8px 10px;
+}
+
+.hero-icon {
+  font-size: 62px;
+  line-height: 1.1;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.22));
+}
+
+.hero-temp {
+  font-size: 76px;
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -2px;
+  margin-top: 4px;
+}
+
+.hero-cond {
+  font-size: 18px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.hero-meta {
+  font-size: 14px;
+  color: var(--text-sub);
+  margin-top: 6px;
+}
+
+.hero-source-row {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.source-chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  color: var(--text-main);
+  font-size: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* 通用磨砂玻璃卡片 */
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  padding: 16px;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-sub);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 多标签胶囊切换 */
+.tab-pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+
+.tab-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-pill {
+  border: none;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  background: var(--pill-bg);
+  color: var(--text-sub);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tab-pill.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-fg);
+}
+
+/* 逐小时平滑曲线容器 */
+.hourly-wrap {
+  position: relative;
+  display: flex;
+}
+
+.hourly-ticks {
+  width: 34px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 58px 0 36px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.hourly-scroll {
+  flex: 1;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hourly-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.hourly-row {
+  display: flex;
+}
+
+.hourly-cell {
+  width: 62px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.hourly-time {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.hourly-time.now {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.hourly-ico {
+  font-size: 22px;
+  margin: 4px 0;
+}
+
+.hourly-val {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.hourly-sub {
+  font-size: 11px;
+  color: var(--accent);
+  min-height: 15px;
+}
+
+/* 7 天温差胶囊条 */
+.daily-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.daily-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.daily-day {
+  width: 56px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.daily-day small {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.daily-ico {
+  width: 36px;
+  text-align: center;
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.daily-ico small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--accent);
+}
+
+.daily-lo, .daily-hi {
+  width: 34px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-lo {
+  text-align: right;
+  color: var(--text-sub);
+}
+
+.daily-hi {
+  text-align: left;
+  font-weight: 600;
+}
+
+.temp-bar-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  position: relative;
+}
+
+.temp-bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38BDF8 0%, #4DD0E1 50%, #FBBF24 100%);
+}
+
+.temp-bar-dot {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #0F172A;
+  transform: translate(-50%, -50%);
+}
+
+/* 三层舒朗空气质量卡 */
+.aqi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.aqi-main {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.aqi-num {
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.aqi-level {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.aqi-badge {
+  font-size: 11.5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--text-sub);
+}
+
+.aqi-bar {
+  margin: 12px 0 10px;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4CAF50, #FFEB3B, #FF9800, #F44336, #9C27B0, #7B1FA2);
+  position: relative;
+}
+
+.aqi-pollutants {
+  display: flex;
+  gap: 16px;
+  font-size: 12.5px;
+  color: var(--text-sub);
+}
+
+/* 穿衣与细节网格 */
+.clothing-head {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  font-size: 12.5px;
+  color: var(--text-main);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.metric-box {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 14px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.metric-label {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.metric-val {
+  font-size: 24px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.metric-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.attribution {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  padding: 6px 0 12px;
+}
+
+/* 底部悬浮快捷栏 */
+.bottom-dock-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 10px) + 10px);
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.bottom-dock {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 528px;
+  height: 54px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--dock-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dock-cities {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  align-items: center;
+}
+
+.dock-cities::-webkit-scrollbar {
+  display: none;
+}
+
+.dock-pill {
+  flex: 1 0 auto;
+  min-width: 72px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-sub);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.dock-pill.active {
+  background: var(--pill-active-bg);
+  color: var(--pill-active-fg);
+}
+
+.dock-settings-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--pill-bg);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* 抽屉弹窗 */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sheet-panel {
+  width: 100%;
+  max-width: 560px;
+  max-height: 86dvh;
+  background: var(--sheet-bg);
+  border-top-left-radius: 26px;
+  border-top-right-radius: 26px;
+  border-top: 1px solid var(--card-border);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px 10px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.sheet-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.sheet-body {
+  padding: 14px 18px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--card-border);
+  background: var(--input-bg);
+  color: var(--text-main);
+  font-size: 15px;
+  outline: none;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  border: none;
+  background: var(--pill-active-bg);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--input-bg);
+  border: 1px solid var(--card-border);
+}
+
+.list-item-main {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.list-item-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.list-item-sub {
+  font-size: 12px;
+  color: var(--text-sub);
+  margin-top: 2px;
+}
+
+.small-btn {
+  border: 1px solid var(--card-border);
+  background: var(--pill-bg);
+  color: var(--text-main);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.seg-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.seg-btn {
+  padding: 9px 6px;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: var(--input-bg);
+  color: var(--text-sub);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.seg-btn.active {
+  background: var(--pill-active-bg);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.center-state {
+  text-align: center;
+  padding: 64px 20px;
+  color: var(--text-sub);
+}
